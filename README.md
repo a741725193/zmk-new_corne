@@ -12,12 +12,21 @@
 ## DYA Studio 运行时功能（new-dyastudio 分支）
 
 本分支升级到 ZMK 4.1 DYA 固件栈，并启用以下可在 DYA Studio 中在线编辑的功能（仅需刷左手/中央侧）：
-
 - **Combos（组合键）**：组合键可按槽位在线配置。
 - **Macros（宏）**：在 Studio 中创建/编辑宏，然后在键位图中绑定 `&rmacro <槽位>`。
 - **Tap dance（点按舞蹈）**：在 Studio 中配置单击/双击/三击行为，然后绑定 `&rtd <ID>`。
 
 相关配置位于 `boards/shields/eyelash_corne/eyelash_corne_left.conf`，模块在 `config/west.yml` 中声明。
+
+## 3×5 布局（newdyastudio35 分支）
+
+`newdyastudio35` 分支在 `new-dyastudio` 的基础上，将主键区改为 **3 行 × 5 列/半**：
+
+- 删除左手最左一列（原 `Tab` / `td0` / `Ctrl`）
+- 删除右手最右一列（原 `Backspace` / `'` / `Esc`）
+- 保留中间 5-way 键与 6 个拇指键，共 42 键
+
+固件与 `new-dyastudio` 相同，仍启用 DYA Studio 的 combos / macros / tap dance。
 
 如果您需要该键盘的 3D 模型，请发送电子邮件至 `380465425@qq.com`。
 
