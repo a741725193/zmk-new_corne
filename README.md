@@ -9,6 +9,16 @@
 
 -2026/6/22 键盘支持DYA STUDIO改键了中文用户联系店主索取中文版DYA STUDIO安装包。这个上位机软件改键比ZMK studio更好用。
 
+## DYA Studio 运行时功能（new-dyastudio 分支）
+
+本分支升级到 ZMK 4.1 DYA 固件栈，并启用以下可在 DYA Studio 中在线编辑的功能（仅需刷左手/中央侧）：
+
+- **Combos（组合键）**：组合键可按槽位在线配置。
+- **Macros（宏）**：在 Studio 中创建/编辑宏，然后在键位图中绑定 `&rmacro <槽位>`。
+- **Tap dance（点按舞蹈）**：在 Studio 中配置单击/双击/三击行为，然后绑定 `&rtd <ID>`。
+
+相关配置位于 `boards/shields/eyelash_corne/eyelash_corne_left.conf`，模块在 `config/west.yml` 中声明。
+
 如果您需要该键盘的 3D 模型，请发送电子邮件至 `380465425@qq.com`。
 
 ## 使用说明
