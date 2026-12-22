@@ -1,3 +1,15 @@
+## DYA Studio over Bluetooth
+
+1. Pair the keyboard, select Bluetooth output and choose Bluetooth in [DYA Studio](https://studio.dya.cormoran.works/). Neither USB nor BLE requires an unlock key.
+2. The left central advertises for 60 seconds when BLE becomes the active output. To advertise again, hold left L1 and tap **C**. This replaces the transparent C binding on L1. An existing session can continue after the window ends.
+3. Firmware rejects Studio profile changes over BLE. The page may show a failed switch. Select USB output and connect Studio over USB to switch profiles from the page. Hardware profile keys still work. Save before switching.
+
+Use trusted hosts only. The timer controls discovery and does not lock the editor.
+
+Press and release debounce both default to **3 ms**.
+
+---
+
 - [Chinese](README.md)
 - [English](README_EN.md)
 

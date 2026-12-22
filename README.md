@@ -1,3 +1,15 @@
+## DYA Studio 蓝牙改键
+
+1. 将键盘与电脑配对，选择蓝牙输出，再打开 [DYA Studio](https://studio.dya.cormoran.works/) 选择 Bluetooth。USB 和蓝牙均无需解锁。
+2. 左手主控切换到蓝牙输出时会广播 60 秒。如搜索不到键盘，按住左手 L1，再按 **C** 重新广播 60 秒。广播结束后仍可继续当前连接。此键位替代了 L1 上原先透传的 C。
+3. 蓝牙改键时，固件会拒绝 Studio 的通道切换请求，网页可能显示切换失败。如需通过页面切换，请先使用 USB 输出并通过 USB 连接 Studio。实体切换键仍可使用，切换前请保存改动。
+
+请仅连接可信设备。60 秒只限制广播时间，不会锁定改键权限。
+
+按下和释放的默认防抖均为 **3 ms**。
+
+---
+
 - [中文](README.md)
 - [English](README_EN.md)
 
@@ -9,7 +21,7 @@
 
 -2026/6/22 键盘支持DYA STUDIO改键了中文用户联系店主索取中文版DYA STUDIO安装包。这个上位机软件改键比ZMK studio更好用。
 
-## DYA Studio 运行时功能（new-dyastudio 分支）
+## DYA Studio 运行时功能（main 分支）
 
 本分支升级到 ZMK 4.1 DYA 固件栈，并启用以下可在 DYA Studio 中在线编辑的功能（仅需刷左手/中央侧）：
 - **Combos（组合键）**：组合键可按槽位在线配置。
@@ -20,13 +32,13 @@
 
 ## 3×5 布局（newdyastudio35 分支）
 
-`newdyastudio35` 分支在 `new-dyastudio` 的基础上，将主键区改为 **3 行 × 5 列/半**：
+`newdyastudio35` 分支在 `main` 的基础上，将主键区改为 **3 行 × 5 列/半**：
 
 - 删除左手最左一列（原 `Tab` / `td0` / `Ctrl`）
 - 删除右手最右一列（原 `Backspace` / `'` / `Esc`）
 - 保留中间 5-way 键与 6 个拇指键，共 42 键
 
-固件与 `new-dyastudio` 相同，仍启用 DYA Studio 的 combos / macros / tap dance。
+固件与 `main` 相同，仍启用 DYA Studio 的 combos / macros / tap dance。
 
 如果您需要该键盘的 3D 模型，请发送电子邮件至 `380465425@qq.com`。
 
