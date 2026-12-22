@@ -10,3 +10,7 @@ if(CONFIG_EYELASH_DEBOUNCE_ADJUST)
   # value instead of the compile-time one, without patching ZMK itself.
   target_link_options(app PRIVATE "-Wl,--wrap=zmk_debounce_update")
 endif()
+
+if(CONFIG_ZMK_SPLIT_ROLE_CENTRAL AND CONFIG_ZMK_STUDIO_TRANSPORT_BLE)
+  target_sources(app PRIVATE src/behaviors/behavior_studio_adv.c)
+endif()
