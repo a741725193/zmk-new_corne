@@ -94,46 +94,69 @@ done:
     bt_conn_unref(conn);
 }
 
-#if IS_ENABLED(CONFIG_ZMK_DISPLAY)
+#if IS_ENABLED(CONFIG_ZMK_DISPLAY) && IS_ENABLED(CONFIG_SHIELD_NICE_VIEW)
+#include <stdio.h>
 #include <lvgl.h>
 #include <zmk/display.h>
 #include <zmk/events/layer_state_changed.h>
+#include "widgets/util.h"
 
-static atomic_t show_link;
+#define LINK_HOLD_MS 3000U
+static atomic_t layer_held;
+static atomic_t pressed_at;
 static void render_link(struct k_work *work);
 static K_WORK_DELAYABLE_DEFINE(link_screen, render_link);
 
+static void draw_link(lv_obj_t *canvas) {
+    char interval[16] = "--";
+    char latency[12] = "P --";
+    struct bt_conn *conn = zmk_ble_active_profile_conn();
+    struct bt_conn_info info;
+    if (host_info(conn, &info)) {
+        unsigned int units = info.le.interval * 125U;
+        snprintf(interval, sizeof(interval), "%u.%02u", units / 100U, units % 100U);
+        snprintf(latency, sizeof(latency), "P %u", (unsigned int)info.le.latency);
+    }
+    if (conn) {
+        bt_conn_unref(conn);
+    }
+
+    // Match the orientation and theme of the nice!view profile panel.
+    lv_draw_label_dsc_t dsc;
+    lv_canvas_fill_bg(canvas, LVGL_BACKGROUND, LV_OPA_COVER);
+    init_label_dsc(&dsc, LVGL_FOREGROUND, &lv_font_montserrat_14, LV_TEXT_ALIGN_CENTER);
+    canvas_draw_text(canvas, 0, 3, CANVAS_SIZE, &dsc, "BT ms");
+    canvas_draw_text(canvas, 0, 46, CANVAS_SIZE, &dsc, latency);
+    init_label_dsc(&dsc, LVGL_FOREGROUND, &lv_font_montserrat_16, LV_TEXT_ALIGN_CENTER);
+    canvas_draw_text(canvas, 0, 23, CANVAS_SIZE, &dsc, interval);
+    rotate_canvas(canvas);
+    lv_obj_invalidate(canvas);
+}
+
 static void render_link(struct k_work *work) {
-    static lv_obj_t *label;
-    if (!atomic_get(&show_link)) {
-        if (label) {
-            lv_obj_add_flag(label, LV_OBJ_FLAG_HIDDEN);
+    static lv_obj_t *canvas;
+    static uint8_t pixels[CANVAS_BUF_SIZE] __aligned(4);
+    // Recheck elapsed time even for a refresh queued during a previous hold.
+    bool held = atomic_get(&layer_held);
+    uint32_t elapsed = k_uptime_get_32() - (uint32_t)atomic_get(&pressed_at);
+    if (!held || elapsed < LINK_HOLD_MS) {
+        if (canvas) {
+            lv_obj_add_flag(canvas, LV_OBJ_FLAG_HIDDEN);
+        }
+        if (held) {
+            k_work_schedule_for_queue(zmk_display_work_q(), &link_screen,
+                                      K_MSEC(LINK_HOLD_MS - elapsed));
         }
         return;
     }
     if (zmk_display_is_initialized()) {
-        if (!label) {
-            label = lv_label_create(lv_layer_top());
-            lv_obj_set_style_bg_color(label, lv_color_white(), 0);
-            lv_obj_set_style_bg_opa(label, LV_OPA_COVER, 0);
-            lv_obj_set_style_text_color(label, lv_color_black(), 0);
-            lv_obj_set_style_text_align(label, LV_TEXT_ALIGN_CENTER, 0);
-            lv_obj_set_width(label, LV_PCT(100));
-            lv_obj_center(label);
+        if (!canvas) {
+            canvas = lv_canvas_create(lv_layer_top());
+            lv_canvas_set_buffer(canvas, pixels, CANVAS_SIZE, CANVAS_SIZE, CANVAS_COLOR_FORMAT);
+            lv_obj_align(canvas, LV_ALIGN_TOP_LEFT, 24, 0);
         }
-        struct bt_conn *conn = zmk_ble_active_profile_conn();
-        struct bt_conn_info info;
-        if (host_info(conn, &info)) {
-            unsigned int units = info.le.interval * 125U;
-            lv_label_set_text_fmt(label, "BT ms\n%u.%02u\nP %u", units / 100U,
-                                  units % 100U, (unsigned int)info.le.latency);
-        } else {
-            lv_label_set_text(label, "BT --");
-        }
-        if (conn) {
-            bt_conn_unref(conn);
-        }
-        lv_obj_clear_flag(label, LV_OBJ_FLAG_HIDDEN);
+        draw_link(canvas);
+        lv_obj_clear_flag(canvas, LV_OBJ_FLAG_HIDDEN);
     }
     k_work_schedule_for_queue(zmk_display_work_q(), &link_screen, K_SECONDS(1));
 }
@@ -141,7 +164,10 @@ static void render_link(struct k_work *work) {
 static int layer_change(const zmk_event_t *eh) {
     const struct zmk_layer_state_changed *event = as_zmk_layer_state_changed(eh);
     if (event && event->layer == 1) {
-        atomic_set(&show_link, event->state);
+        if (event->state) {
+            atomic_set(&pressed_at, k_uptime_get_32());
+        }
+        atomic_set(&layer_held, event->state);
         k_work_reschedule_for_queue(zmk_display_work_q(), &link_screen, K_NO_WAIT);
     }
     return ZMK_EV_EVENT_BUBBLE;
