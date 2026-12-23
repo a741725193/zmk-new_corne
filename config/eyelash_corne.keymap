@@ -58,6 +58,14 @@
             bindings = <&soft_off>;
             key-positions = <1 15 29>;
         };
+
+        // Q + W = Esc, base layer only so 1+2 and F1+F2 are unaffected
+        esc {
+            bindings = <&kp ESCAPE>;
+            key-positions = <1 2>;
+            timeout-ms = <50>;
+            layers = <0>;
+        };
     };
 
     keymap {
@@ -78,10 +86,10 @@
         lower_layer {
             display-name = "NUMBER";
             bindings = <
-&kp GRAVE  &kp N1           &kp N2       &kp N3          &kp N4           &kp N5                                          &mmv MOVE_UP                     &kp N6             &kp N7            &kp N8             &kp N9                &kp N0                 &kp EQUAL
-&kp TILDE  &kp EXCLAMATION  &kp AT_SIGN  &kp HASH        &kp DOLLAR       &kp PERCENT                     &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp CARET          &kp AMPERSAND     &kp ASTERISK       &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp PLUS
-&kp PIPE   &kp BACKSLASH    &kp COLON    &kp SEMICOLON   &kp MINUS        &kp LEFT_BRACKET  &kp C_MUTE                    &mmv MOVE_DOWN                   &kp RIGHT_BRACKET  &kp UNDERSCORE    &kp LESS_THAN      &kp GREATER_THAN      &kp SLASH              &kp QUESTION
-                                         &kp LEFT_BRACE  &kp RIGHT_BRACE  &trans                                                                           &trans             &kp SINGLE_QUOTE  &kp DOUBLE_QUOTES
+&kp GRAVE  &kp N1           &kp N2             &kp N3      &kp N4     &kp N5                                        &mmv MOVE_UP                     &kp N6             &kp N7            &kp N8             &kp N9     &kp N0    &kp EQUAL
+&trans     &kp C_VOLUME_UP  &kp C_VOLUME_DOWN  &kp C_MUTE  &trans     &trans                        &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp LEFT           &kp DOWN          &kp UP             &kp RIGHT  &kp PIPE  &kp BACKSLASH
+&trans     &trans           &trans             &trans      &kp MINUS  &kp LEFT_BRACKET  &kp C_MUTE                  &mmv MOVE_DOWN                   &kp RIGHT_BRACKET  &kp MINUS         &kp UNDERSCORE     &trans     &trans    &trans
+                                               &trans      &trans     &trans                                                                         &trans             &kp SINGLE_QUOTE  &kp DOUBLE_QUOTES
             >;
 
             sensor-bindings = <&scroll_encoder>;
@@ -90,10 +98,10 @@
         raise_layer {
             display-name = "SYMBOL";
             bindings = <
-&kp ESCAPE  &kp F1   &kp F2   &kp F3           &kp F4           &kp F5                                 &bt BT_NXT              &kp HOME         &kp END          &trans           &trans           &rgb_ug RGB_EFF  &kp DELETE
-&trans      &kp F6   &kp F7   &kp F8           &kp F9           &kp F10                    &bt BT_PRV  &bt BT_CLR  &bt BT_NXT  &kp LEFT         &kp DOWN         &kp UP_ARROW     &kp RIGHT_ARROW  &rgb_ug RGB_EFR  &kp INS
-&trans      &kp F11  &kp F12  &rgb_ug RGB_TOG  &rgb_ug RGB_BRI  &rgb_ug RGB_BRD  &trans                &bt BT_PRV              &kp PRINTSCREEN  &rgb_ug RGB_HUI  &rgb_ug RGB_HUD  &rgb_ug RGB_SAI  &rgb_ug RGB_SAD  &trans
-                              &trans           &trans           &trans                                                         &trans           &trans           &trans
+&trans    &kp F1   &kp F2   &kp F3  &kp F4  &kp F5                       &bt BT_NXT              &kp PAGE_UP    &kp HOME  &trans  &trans  &kp PRINTSCREEN  &kp DELETE
+&kp CAPS  &kp F6   &kp F7   &kp F8  &kp F9  &kp F10          &bt BT_PRV  &bt BT_CLR  &bt BT_NXT  &kp PAGE_DOWN  &kp END   &trans  &trans  &trans           &kp INSERT
+&trans    &kp F11  &kp F12  &trans  &trans  &trans   &trans              &bt BT_PRV              &trans         &trans    &trans  &trans  &trans           &trans
+                            &trans  &trans  &trans                                               &trans         &trans    &trans
             >;
 
             sensor-bindings = <&rgb_encoder>;
@@ -102,10 +110,10 @@
         layer_3 {
             display-name = "Fn";
             bindings = <
-&soft_off  &kp F1      &kp F2          &kp F3       &kp F4     &kp F5                                  &mmv MOVE_UP                     &kp F6       &kp F7     &kp F8       &kp F9      &kp F10          &kp F11
-&trans     &trans      &mkp LCLK       &mkp MCLK    &mkp RCLK  &mkp MB4                &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &bootloader  &mkp LCLK  &mkp MCLK    &mkp RCLK   &kp PRINTSCREEN  &kp F12
-&trans     &sys_reset  &studio_unlock  &bootloader  &trans     &mkp MB5  &kp C_MUTE                    &mmv MOVE_DOWN                   &trans       &trans     &bootloader  &sys_reset  &kp SCROLLLOCK   &kp PAUSE_BREAK
-                                       &trans       &trans     &trans                                                                   &trans       &trans     &trans
+&soft_off     &none         &none         &studio_unlock  &sys_reset  &bootloader                              &mmv MOVE_UP                     &rgb_ug RGB_SPI  &rgb_ug RGB_SPD  &rgb_ug RGB_HUI  &rgb_ug RGB_HUD  &none           &none
+&none         &none         &mkp LCLK     &mkp MCLK       &mkp RCLK   &mkp MB4                 &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &rgb_ug RGB_BRI  &rgb_ug RGB_BRD  &rgb_ug RGB_SAI  &rgb_ug RGB_SAD  &none           &none
+&bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3    &none       &mkp MB5     &kp C_MUTE                  &mmv MOVE_DOWN                   &rgb_ug RGB_EFF  &rgb_ug RGB_EFR  &bootloader      &sys_reset       &kp SCROLLLOCK  &kp PAUSE_BREAK
+                                          &none           &none       &none                                                                     &rgb_ug RGB_TOG  &none            &none
             >;
 
             sensor-bindings = <&scroll_encoder>;
